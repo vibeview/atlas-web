@@ -4,6 +4,8 @@ import { HashRouter } from 'react-router-dom';
 import App from './App';
 import './styles.css';
 
+console.info('[atlas] app started');
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>

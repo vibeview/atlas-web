@@ -49,6 +49,7 @@ export function testCharge(cardNumber: string): ChargeResult {
   const number = digitsOnly(cardNumber);
   if (number === TEST_CARD_SUCCESS) return { ok: true };
   if (number === TEST_CARD_DECLINE) {
+    console.warn('[atlas] payment declined (test card)');
     return { ok: false, message: 'Your card was declined. Try a different card.' };
   }
   return {
