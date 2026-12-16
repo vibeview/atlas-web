@@ -1,10 +1,10 @@
 # Atlas on the web
 
-A demo travel site used to show web app testing. **It has deliberate bugs.**
+A demo travel site used to show web app testing.
 
 Atlas on the web is the browser sibling of [Atlas](https://github.com/vibeview/atlas), the sample travel app for phones
 and TVs. Find a place, open it, pick dates, add it to a trip, sign in and check out. It is the site
-[VibeView](https://vibeview.io) uses to demonstrate web testing: tests written in plain words, exploratory runs that hunt
+[VibeView](https://vibeview.io) uses to demonstrate web testing: tests written in plain words, exploratory runs that look
 for bugs, and running those tests in CI.
 
 Live at <https://vibeview.github.io/atlas-web/>.
@@ -12,11 +12,6 @@ Live at <https://vibeview.github.io/atlas-web/>.
 Nothing here is real. There is no server: destinations ship with the page, and accounts, trips and bookings live in your
 browser's local storage. Payments run in test mode and never reach a payment provider. The site asks search engines not
 to index it.
-
-## Deliberate bugs
-
-A handful of realistic bugs were planted on purpose, the kind a person clicking around would report. They are not listed
-here; finding them is the point. Please don't open issues or pull requests that fix them.
 
 ## Test data
 
