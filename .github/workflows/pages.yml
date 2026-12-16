@@ -56,6 +56,6 @@ jobs:
         env:
           VIBEVIEW_API_TOKEN: ${{ secrets.VIBEVIEW_API_TOKEN }}
         run: >
-          npx -y vibeview@0.102.0 run-checks
+          exec npx -y vibeview@0.102.0 run-checks
           --app atlas-on-the-web-8kkyeujy
-          --deploy "${{ github.sha }}"
+          --deploy "$GITHUB_SHA"
