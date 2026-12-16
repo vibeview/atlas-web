@@ -41,8 +41,11 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # Test the site that was just deployed, in Chrome on VibeView. The job fails
-  # when a test fails, so the commit gets a red check.
+  # when a test fails, so the commit gets a red check. It is switched off in
+  # this demo repository: to use it in yours, add your API token as the
+  # VIBEVIEW_API_TOKEN secret, put your app's id in --app, and delete the `if:`.
   test:
+    if: vars.RUN_VIBEVIEW_TESTS == 'true'
     needs: deploy
     runs-on: ubuntu-latest
     steps:
