@@ -39,3 +39,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Test the site that was just deployed, in Chrome on VibeView. The job fails
+  # when a test fails, so the commit gets a red check.
+  test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the VibeView tests
+        env:
+          VIBEVIEW_API_TOKEN: ${{ secrets.VIBEVIEW_API_TOKEN }}
+        run: >
+          npx -y vibeview@0.102.0 run-checks
+          --app atlas-on-the-web-8kkyeujy
+          --deploy "${{ github.sha }}"
