@@ -9,7 +9,7 @@ import { computeTotals, lineAmount, MAX_TRAVELLERS, useTrip } from '../state/tri
 export function TripPage() {
   const { items, setTravellers, remove } = useTrip();
   const navigate = useNavigate();
-  const totals = useMemo(() => computeTotals(items), [items.length]);
+  const totals = useMemo(() => computeTotals(items), [items]);
 
   if (items.length === 0) {
     return (
