@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Photo } from '../components/Photo';
 import { findDestination } from '../data/destinations';
+import { photos, unsplashUrl } from '../data/photos';
 import { addDays, nightsBetween, parseISODate, toISODate, todayISO } from '../lib/dates';
 import { formatMoney } from '../lib/money';
 import { useToast } from '../state/toasts';
@@ -33,6 +34,8 @@ export function DestinationPage() {
 
   if (!destination) return <NotFoundPage />;
 
+  const photo = photos[destination.slug];
+
   const nights = Math.max(0, nightsBetween(checkIn, checkOut));
   const estimate = destination.pricePerNight * nights * travellers;
 
@@ -58,9 +61,16 @@ export function DestinationPage() {
         / <span aria-current="page">{destination.name}</span>
       </nav>
       <div className="gallery" data-testid="destination-gallery">
-        <Photo destination={destination} variant={0} className="gallery-main" />
-        <Photo destination={destination} variant={1} className="gallery-side" label={`${destination.name}, second view`} />
-        <Photo destination={destination} variant={2} className="gallery-side" label={`${destination.name}, third view`} />
+        <Photo destination={destination} className="gallery-main" sizes="(max-width: 1200px) 100vw, 1152px" priority />
+        {photo && (
+          <p className="photo-credit">
+            Photo:{' '}
+            <a href={unsplashUrl(photo.id)} target="_blank" rel="noopener noreferrer">
+              {photo.photographer}
+            </a>{' '}
+            on Unsplash
+          </p>
+        )}
       </div>
       <div className="destination-layout">
         <div className="destination-info">

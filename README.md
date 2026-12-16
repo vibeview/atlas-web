@@ -92,3 +92,8 @@ Destination names and descriptions come from the Atlas sample app. Pictures are 
 ## License
 
 [MIT](LICENSE)
+
+## Photos
+
+Destination photos are from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license),
+credited in [CREDITS.md](CREDITS.md). They are not covered by the code licence.

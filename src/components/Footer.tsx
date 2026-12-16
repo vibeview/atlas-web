@@ -7,6 +7,13 @@ export function Footer() {
         <div>
           <p className="footer-brand">Atlas</p>
           <p className="muted">Find a place, plan a trip. A demo site: nothing here is a real booking.</p>
+          <p className="muted footer-credit">
+            Photos:{' '}
+            <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer" data-testid="footer-photo-credits">
+              Unsplash
+            </a>
+            , credited on each destination page.
+          </p>
         </div>
         <nav aria-label="Footer" className="footer-links">
           <Link to="/about" data-testid="footer-about">

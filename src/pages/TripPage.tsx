@@ -34,7 +34,7 @@ export function TripPage() {
             const nights = nightsBetween(item.checkIn, item.checkOut);
             return (
               <li key={item.id} className="trip-item" data-testid={`trip-item-${item.slug}`}>
-                <Photo destination={destination} className="trip-photo" label="" />
+                <Photo destination={destination} className="trip-photo" sizes="140px" />
                 <div className="trip-item-body">
                   <h2>
                     <Link to={`/destinations/${destination.slug}`}>{destination.name}</Link>

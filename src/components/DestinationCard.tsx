@@ -12,7 +12,9 @@ export function DestinationCard({ destination }: { destination: Destination }) {
         data-testid={`destination-link-${destination.slug}`}
         aria-label={`${destination.name}, ${destination.country}, from ${formatMoney(destination.pricePerNight)} a night`}
       >
-        <Photo destination={destination} className="card-photo" label="" />
+        <div className="card-media">
+          <Photo destination={destination} className="card-photo" />
+        </div>
         <div className="card-body">
           <div className="card-title-row">
             <h3 className="card-title">{destination.name}</h3>
