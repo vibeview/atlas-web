@@ -42,6 +42,6 @@ export function formatShort(iso: string): string {
   const date = parseISODate(iso);
   if (!date) return iso;
   const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
   return `${day}/${month}/${date.getFullYear()}`;
 }

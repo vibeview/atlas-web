@@ -12,7 +12,7 @@ interface Errors {
   terms?: string;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validate(name: string, email: string, password: string, confirm: string, terms: boolean): Errors {
   const errors: Errors = {};
@@ -49,7 +49,10 @@ export function SignUpPage() {
     setBusy(true);
     const account = await createAccount(name, email, password);
     setBusy(false);
-    if (!account) return;
+    if (!account) {
+      setErrors({ email: 'We could not create an account with this email. Check it and try again.' });
+      return;
+    }
     signIn({ email: account.email, name: account.name });
     navigate(next, { replace: true });
   }

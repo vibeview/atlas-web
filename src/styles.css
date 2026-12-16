@@ -967,12 +967,14 @@ code {
 .toast-stack {
   position: fixed;
   z-index: 60;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .toast {
+  pointer-events: auto;
   background: var(--ink);
   color: #fff;
   padding: 12px 16px;

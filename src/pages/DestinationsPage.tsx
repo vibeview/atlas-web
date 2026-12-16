@@ -23,8 +23,9 @@ export function DestinationsPage() {
     () => destinations.filter((d) => region === 'all' || d.region === region),
     [region],
   );
-  const shown = inRegion.slice(0, visible).filter((d) => inPriceBand(d.pricePerNight, price));
-  const hasMore = inRegion.length > visible;
+  const matching = inRegion.filter((d) => inPriceBand(d.pricePerNight, price));
+  const shown = matching.slice(0, visible);
+  const hasMore = matching.length > visible;
 
   return (
     <div className="container section">
